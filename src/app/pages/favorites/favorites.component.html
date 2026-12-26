@@ -1,0 +1,17 @@
+<StackLayout padding="12">
+  <GridLayout columns="auto,*" margin="4 4 12 4">
+    <Button col="0" text="‹" class="secondary-button" (tap)="goBack()"></Button>
+    <Label col="1" text="Mis noticias favoritas" class="title" verticalAlignment="center" marginLeft="12"></Label>
+  </GridLayout>
+  <Label *ngIf="articles.length === 0" text="Todavía no guardas noticias. En el listado, toca dos veces una noticia para agregarla a favoritos." class="article-summary" textWrap="true" margin="14"></Label>
+  <ListView [items]="articles" *ngIf="articles.length > 0" separatorColor="#263751">
+    <ng-template let-item="item">
+      <FlexboxLayout flexDirection="column" class="article-card">
+        <Label [text]="item.category.toUpperCase()" class="article-category"></Label>
+        <Label [text]="item.title" class="article-title" textWrap="true" (tap)="openDetail(item)"></Label>
+        <Label [text]="item.summary" class="article-summary" textWrap="true"></Label>
+        <Button text="Quitar de favoritos" class="secondary-button" horizontalAlignment="right" (tap)="removeFavorite(item)"></Button>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
