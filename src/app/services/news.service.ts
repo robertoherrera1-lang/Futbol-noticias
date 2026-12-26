@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Article } from '../models/article.model';
-
 @Injectable({ providedIn: 'root' })
 export class NewsService {
   private articles: Article[] = [
@@ -11,6 +10,7 @@ export class NewsService {
   ];
   getAll(): Article[] { return this.articles; }
   getById(id: number): Article | undefined { return this.articles.find(a => a.id === id); }
+  getFavorites(): Article[] { return this.articles.filter(a => a.favorite); }
   toggleFavorite(article: Article): void { article.favorite = !article.favorite; }
   addDemoArticle(): Article {
     const id = Math.max(...this.articles.map(a => a.id), 0) + 1;
