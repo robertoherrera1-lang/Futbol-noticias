@@ -1,0 +1,23 @@
+name: Validate project structure
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required project files
+        run: |
+          test -f package.json
+          test -f nativescript.config.ts
+          test -f src/main.ts
+          test -f src/app/app.module.ts
+          test -f src/app/pages/news/news.component.html
+          test -f src/app/pages/news-detail/news-detail.component.ts
+          test -f src/app/pages/favorites/favorites.component.ts
+          test -f src/app/directives/valid-email.directive.ts
+          test -f App_Resources/Android/src/main/res/drawable/splash_screen.xml
+          echo "Required source files are present."
