@@ -1,0 +1,19 @@
+<ActionBar title="HISTORIAL DE LECTURA"></ActionBar>
+<StackLayout padding="12">
+  <GridLayout columns="auto,*,auto" margin="4 4 12 4">
+    <Button col="0" text="‹" class="secondary-button" (tap)="goBack()"></Button>
+    <Label col="1" text="Noticias consultadas" class="title" verticalAlignment="center" marginLeft="12"></Label>
+    <Button col="2" text="Limpiar" class="secondary-button" (tap)="clearHistory()" [isEnabled]="articles.length > 0"></Button>
+  </GridLayout>
+  <Label *ngIf="articles.length === 0" text="Aún no has abierto noticias. Las publicaciones que consultes aparecerán aquí." class="article-summary" textWrap="true" margin="14"></Label>
+  <ListView [items]="articles" *ngIf="articles.length > 0" separatorColor="#263751">
+    <ng-template let-item="item">
+      <FlexboxLayout flexDirection="column" class="article-card" (tap)="openDetail(item)">
+        <Label [text]="item.category.toUpperCase()" class="article-category"></Label>
+        <Label [text]="item.title" class="article-title" textWrap="true"></Label>
+        <Label [text]="item.summary" class="article-summary" textWrap="true"></Label>
+        <Label text="Toca para volver a leer" class="meta"></Label>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
