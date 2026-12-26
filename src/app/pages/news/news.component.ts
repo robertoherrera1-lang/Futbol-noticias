@@ -34,6 +34,7 @@ export class NewsComponent implements OnInit {
 
   openFavorites(): void { this.routerExtensions.navigate(['/favorites']); }
   openHistory(): void { this.routerExtensions.navigate(['/history']); }
+  openStatistics(): void { this.routerExtensions.navigate(['/statistics']); }
 
   onRefresh(args: any): void {
     this.news.addDemoArticle();
