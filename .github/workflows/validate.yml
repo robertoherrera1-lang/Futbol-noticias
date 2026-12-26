@@ -21,6 +21,8 @@ jobs:
           test -f src/app/pages/news/news.component.html
           test -f src/app/pages/news-detail/news-detail.component.ts
           test -f src/app/pages/favorites/favorites.component.ts
+          test -f src/app/pages/history/history.component.ts
+          test -f src/app/services/reading-history.service.ts
           test -f src/app/directives/valid-email.directive.ts
           test -f App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml
       - name: Install npm dependencies
