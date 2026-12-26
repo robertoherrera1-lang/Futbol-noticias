@@ -1,0 +1,46 @@
+<ActionBar title="ESTADÍSTICAS"></ActionBar>
+<ScrollView>
+  <StackLayout padding="16">
+    <GridLayout columns="auto,*" marginBottom="16">
+      <Button col="0" text="‹" class="secondary-button" (tap)="goBack()"></Button>
+      <Label col="1" text="Resumen de Fútbol Noticias" class="title" verticalAlignment="center" marginLeft="12"></Label>
+    </GridLayout>
+
+    <GridLayout columns="*,*" rows="auto,auto" class="search-box" marginBottom="12">
+      <StackLayout col="0" row="0" padding="14">
+        <Label text="PUBLICACIONES" class="article-category"></Label>
+        <Label [text]="totalArticles" class="title"></Label>
+      </StackLayout>
+      <StackLayout col="1" row="0" padding="14">
+        <Label text="CATEGORÍAS" class="article-category"></Label>
+        <Label [text]="categories.length" class="title"></Label>
+      </StackLayout>
+      <StackLayout col="0" row="1" padding="14">
+        <Label text="FAVORITOS" class="article-category"></Label>
+        <Label [text]="totalFavorites" class="title"></Label>
+      </StackLayout>
+      <StackLayout col="1" row="1" padding="14">
+        <Label text="LEÍDAS RECIENTEMENTE" class="article-category"></Label>
+        <Label [text]="totalRead" class="title"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label text="Publicaciones por categoría" class="section-title" marginTop="12" marginBottom="10"></Label>
+    <StackLayout *ngIf="categories.length === 0" class="article-card">
+      <Label text="Todavía no hay publicaciones para analizar." class="article-summary" textWrap="true"></Label>
+    </StackLayout>
+    <StackLayout *ngFor="let item of categories" class="article-card" marginBottom="8">
+      <GridLayout columns="*,auto">
+        <Label col="0" [text]="item.name" class="article-title"></Label>
+        <Label col="1" [text]="item.count + ' (' + item.percentage + '%)'" class="meta"></Label>
+      </GridLayout>
+      <GridLayout columns="*" height="7" backgroundColor="#263751" borderRadius="4" marginTop="8">
+        <GridLayout columns="*" width="100%" height="7" horizontalAlignment="left">
+          <StackLayout [width]="item.percentage + '%'" height="7" backgroundColor="#22A06B" borderRadius="4"></StackLayout>
+        </GridLayout>
+      </GridLayout>
+    </StackLayout>
+
+    <Label text="Estas métricas se calculan con las noticias locales de demostración y los datos guardados en este dispositivo. No representan estadísticas oficiales del fútbol." class="meta" textWrap="true" marginTop="18"></Label>
+  </StackLayout>
+</ScrollView>
