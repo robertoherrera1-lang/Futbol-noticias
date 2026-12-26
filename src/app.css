@@ -2,13 +2,16 @@ Page { background-color: #0b1220; color: #f8fafc; font-family: sans-serif; }
 ActionBar { background-color: #101c32; color: #ffffff; }
 .title { font-size: 25; font-weight: bold; color: #ffffff; }
 .subtitle { color: #9fb0c9; font-size: 13; }
-.section-title { font-size: 18; font-weight: bold; margin: 14 0 8 0; }
+.section-title { font-size: 18; font-weight: bold; margin: 14 0 8 0; color: #ffffff; }
 .search-box { background-color: #17243a; border-radius: 12; padding: 10; margin: 10 14; color: white; }
 .article-card { background-color: #142139; border-radius: 14; margin: 7 14; padding: 14; }
 .article-category { color: #63d5a5; font-size: 11; font-weight: bold; }
 .article-title { color: #ffffff; font-size: 17; font-weight: bold; margin-top: 5; }
 .article-summary { color: #b7c4d8; font-size: 13; margin-top: 6; }
 .meta { color: #8295b2; font-size: 11; margin-top: 8; }
-.primary-button { background-color: #16a36a; color: white; border-radius: 10; padding: 12; }
+.primary-button { background-color: #16a36a; color: white; border-radius: 10; padding: 10; font-size: 12; }
+.secondary-button { background-color: #243955; color: #ffffff; border-radius: 10; padding: 10; font-size: 12; }
+.filter-button { background-color: #17243a; color: #b7c4d8; border-radius: 18; padding: 7 13; margin: 4; font-size: 12; }
+.filter-active { background-color: #16a36a; color: white; border-radius: 18; padding: 7 13; margin: 4; font-size: 12; }
 .input { background-color: #17243a; color: white; border-radius: 9; padding: 10; margin: 6 14; }
 .detail-body { color: #dbe5f3; font-size: 16; line-height: 1.5; margin: 14; }
