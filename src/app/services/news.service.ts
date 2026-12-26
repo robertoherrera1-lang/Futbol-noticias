@@ -5,6 +5,7 @@ import { Article } from '../models/article.model';
 @Injectable({ providedIn: 'root' })
 export class NewsService {
   private readonly favoritesKey = 'futbolNoticias.favoriteIds';
+  private readonly demoArticlesKey = 'futbolNoticias.demoArticles';
 
   private articles: Article[] = [
     { id: 1, title: 'La lucha por el liderato entra en su etapa decisiva', category: 'Liga', summary: 'Los primeros puestos se aprietan y cada jornada puede cambiar el panorama.', body: 'La recta final del campeonato exige regularidad. Los equipos que aspiran al título necesitan cuidar los detalles, administrar sus plantillas y aprovechar los partidos en casa. Esta nota es demostrativa y no representa información deportiva en tiempo real.', source: 'Redacción Fútbol Noticias', date: '25 dic 2026', favorite: false },
@@ -14,6 +15,7 @@ export class NewsService {
   ];
 
   constructor() {
+    this.restoreDemoArticles();
     this.restoreFavorites();
   }
 
@@ -38,10 +40,42 @@ export class NewsService {
   private readFavoriteIds(): number[] {
     try {
       const parsed: unknown = JSON.parse(ApplicationSettings.getString(this.favoritesKey, '[]'));
-      return Array.isArray(parsed) ? parsed.filter(id => Number.isInteger(id)) : [];
+      return Array.isArray(parsed)
+        ? Array.from(new Set(parsed.filter((id): id is number => Number.isSafeInteger(id) && id > 0)))
+        : [];
     } catch {
       return [];
     }
+  }
+
+  private restoreDemoArticles(): void {
+    try {
+      const parsed: unknown = JSON.parse(ApplicationSettings.getString(this.demoArticlesKey, '[]'));
+      if (!Array.isArray(parsed)) return;
+
+      const knownIds = new Set(this.articles.map(article => article.id));
+      const restored = parsed.filter((item): item is Article =>
+        !!item &&
+        Number.isSafeInteger(item.id) &&
+        item.id > 4 &&
+        !knownIds.has(item.id) &&
+        typeof item.title === 'string' &&
+        typeof item.category === 'string' &&
+        typeof item.summary === 'string' &&
+        typeof item.body === 'string' &&
+        typeof item.source === 'string' &&
+        typeof item.date === 'string'
+      ).map(item => ({ ...item, favorite: false }));
+
+      this.articles.push(...restored);
+    } catch {
+      // Si el almacenamiento está dañado, se conservan las noticias iniciales.
+    }
+  }
+
+  private saveDemoArticles(): void {
+    const demoArticles = this.articles.filter(article => article.id > 4);
+    ApplicationSettings.setString(this.demoArticlesKey, JSON.stringify(demoArticles));
   }
 
   addDemoArticle(): Article {
@@ -54,6 +88,7 @@ export class NewsService {
     const item = samples[Math.floor(Math.random() * samples.length)];
     const article: Article = { id, ...item, body: 'Esta noticia se agregó localmente para demostrar pull-to-refresh. No procede de un servicio externo ni es información en vivo.', source: 'Contenido de demostración', date: 'Actualizado ahora', favorite: false };
     this.articles.unshift(article);
+    this.saveDemoArticles();
     return article;
   }
 }

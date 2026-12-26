@@ -14,6 +14,7 @@ Aplicación móvil académica de noticias de fútbol construida con NativeScript
 - Favoritos mediante doble toque y pantalla independiente.
 - Persistencia local de favoritos mediante ApplicationSettings.
 - Historial de lectura de las últimas 20 noticias, con opción para volver a abrirlas y limpiar el historial.
+- Persistencia local de las noticias de demostración agregadas mediante actualización, para conservar sus identificadores y evitar que favoritos e historial apunten a publicaciones distintas después de reiniciar la app.
 - **Panel de estadísticas:** total de publicaciones, categorías, favoritos y lecturas recientes, con distribución por categoría.
 - Animación de rotación del icono de actualización.
 - Splash screen personalizado para Android.
