@@ -14,10 +14,12 @@
         [class]="categoryFilter === category ? 'filter-active' : 'filter-button'"></Button>
     </StackLayout>
   </ScrollView>
-  <GridLayout columns="*,auto,auto" margin="0 14 8 14">
+  <GridLayout columns="*,auto,auto,auto,auto" margin="0 14 8 14">
     <Label col="0" text="Últimas publicaciones" class="section-title" verticalAlignment="center"></Label>
-    <Button col="1" text="★ Favoritos" class="secondary-button" (tap)="openFavorites()" marginRight="6"></Button>
-    <Button col="2" text="Suscribirme" class="primary-button" (tap)="openSubscribe()"></Button>
+    <Button col="1" text="★ Favoritos" class="secondary-button" (tap)="openFavorites()" marginRight="4"></Button>
+    <Button col="2" text="◷ Historial" class="secondary-button" (tap)="openHistory()" marginRight="4"></Button>
+    <Button col="3" text="▥ Datos" class="secondary-button" (tap)="openStatistics()" marginRight="4"></Button>
+    <Button col="4" text="Suscribirme" class="primary-button" (tap)="openSubscribe()"></Button>
   </GridLayout>
   <PullToRefresh (refresh)="onRefresh($event)">
     <ListView [items]="filteredArticles" separatorColor="#263751" height="*">
