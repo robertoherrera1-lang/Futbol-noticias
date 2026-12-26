@@ -10,6 +10,7 @@ export class NewsComponent implements OnInit {
   articles: Article[] = [];
   searchText = '';
   categoryFilter = 'Todas';
+  readonly categories = ['Todas', 'Liga', 'Análisis', 'Táctica', 'Tecnología', 'Entrenamiento'];
   constructor(private news: NewsService, private routerExtensions: RouterExtensions) {}
   ngOnInit(): void { this.articles = [...this.news.getAll()]; }
 
@@ -21,9 +22,13 @@ export class NewsComponent implements OnInit {
     );
   }
 
+  selectCategory(category: string): void { this.categoryFilter = category; }
+
   openDetail(article: Article): void {
     this.routerExtensions.navigate(['/detail', article.id]);
   }
+
+  openFavorites(): void { this.routerExtensions.navigate(['/favorites']); }
 
   onRefresh(args: any): void {
     this.news.addDemoArticle();
@@ -41,14 +46,14 @@ export class NewsComponent implements OnInit {
     });
     if (selected && selected !== 'Cancelar') {
       article.category = selected;
-      this.articles = [...this.articles];
+      this.articles = [...this.news.getAll()];
       Toast.makeText('Categoría modificada').show();
     }
   }
 
   onDoubleTap(article: Article): void {
     this.news.toggleFavorite(article);
-    this.articles = [...this.articles];
+    this.articles = [...this.news.getAll()];
     Toast.makeText(article.favorite ? 'Añadida a favoritos' : 'Quitada de favoritos').show();
   }
 
