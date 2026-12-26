@@ -14,14 +14,18 @@
         [class]="categoryFilter === category ? 'filter-active' : 'filter-button'"></Button>
     </StackLayout>
   </ScrollView>
-  <GridLayout columns="*,auto,auto,auto,auto" margin="0 14 8 14">
-    <Label col="0" text="Últimas publicaciones" class="section-title" verticalAlignment="center"></Label>
-    <Button col="1" text="★ Favoritos" class="secondary-button" (tap)="openFavorites()" marginRight="4"></Button>
-    <Button col="2" text="◷ Historial" class="secondary-button" (tap)="openHistory()" marginRight="4"></Button>
-    <Button col="3" text="▥ Datos" class="secondary-button" (tap)="openStatistics()" marginRight="4"></Button>
-    <Button col="4" text="Suscribirme" class="primary-button" (tap)="openSubscribe()"></Button>
-  </GridLayout>
-  <PullToRefresh (refresh)="onRefresh($event)">
+  <StackLayout margin="0 14 8 14">
+    <Label text="Explora la aplicación" class="section-title"></Label>
+    <GridLayout columns="*,*" rows="auto,auto">
+      <Button row="0" col="0" text="★ Favoritos" class="secondary-button" (tap)="openFavorites()" margin="3"></Button>
+      <Button row="0" col="1" text="◷ Historial" class="secondary-button" (tap)="openHistory()" margin="3"></Button>
+      <Button row="1" col="0" text="▥ Estadísticas" class="secondary-button" (tap)="openStatistics()" margin="3"></Button>
+      <Button row="1" col="1" text="Suscribirme" class="primary-button" (tap)="openSubscribe()" margin="3"></Button>
+    </GridLayout>
+  </StackLayout>
+  <Label text="Últimas publicaciones" class="section-title" margin="0 14 8 14"></Label>
+  <Label *ngIf="filteredArticles.length === 0" text="No encontramos noticias con esos criterios. Prueba otra palabra o selecciona otra categoría." class="article-summary" textWrap="true" margin="14"></Label>
+  <PullToRefresh *ngIf="filteredArticles.length > 0" (refresh)="onRefresh($event)">
     <ListView [items]="filteredArticles" separatorColor="#263751" height="*">
       <ng-template let-item="item">
         <FlexboxLayout flexDirection="column" class="article-card" (tap)="openDetail(item)" (doubleTap)="onDoubleTap(item)">
