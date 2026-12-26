@@ -11,8 +11,12 @@ export class NewsComponent implements OnInit {
   searchText = '';
   categoryFilter = 'Todas';
   readonly categories = ['Todas', 'Liga', 'Análisis', 'Táctica', 'Tecnología', 'Entrenamiento'];
+
   constructor(private news: NewsService, private routerExtensions: RouterExtensions) {}
-  ngOnInit(): void { this.articles = [...this.news.getAll()]; }
+
+  ngOnInit(): void {
+    this.articles = [...this.news.getAll()];
+  }
 
   get filteredArticles(): Article[] {
     const q = this.searchText.toLowerCase().trim();
@@ -29,6 +33,7 @@ export class NewsComponent implements OnInit {
   }
 
   openFavorites(): void { this.routerExtensions.navigate(['/favorites']); }
+  openHistory(): void { this.routerExtensions.navigate(['/history']); }
 
   onRefresh(args: any): void {
     this.news.addDemoArticle();
