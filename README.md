@@ -12,15 +12,19 @@ Aplicación móvil académica de noticias de fútbol construida con NativeScript
 - Notificaciones Toast.
 - Formulario con two-way binding y directiva personalizada de validación de correo.
 - Favoritos mediante doble toque y pantalla independiente.
+- **Persistencia local de favoritos:** se conservan al cerrar y volver a abrir la aplicación.
+- **Historial de lectura:** guarda las últimas 20 noticias consultadas, permite volver a abrirlas y limpiar el historial.
 - Animación de rotación del icono de actualización.
 - Splash screen personalizado para Android.
 
 ## Estructura
 - `src/app/pages/news/`: listado, búsqueda y filtros.
-- `src/app/pages/news-detail/`: detalle.
+- `src/app/pages/news-detail/`: detalle y registro de lectura.
 - `src/app/pages/favorites/`: favoritos.
+- `src/app/pages/history/`: historial de lectura.
 - `src/app/pages/subscribe/`: formulario.
-- `src/app/services/news.service.ts`: datos locales.
+- `src/app/services/news.service.ts`: datos locales y favoritos persistentes.
+- `src/app/services/reading-history.service.ts`: almacenamiento del historial.
 - `src/app/directives/valid-email.directive.ts`: validador.
 - `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml`: splash Android.
 
@@ -34,7 +38,7 @@ ns run android
 ```
 
 ## Alcance
-Las noticias son ficticias/locales para fines académicos; no hay conexión a una API de noticias ni datos en tiempo real. El formulario es demostrativo y no transmite correos a un servidor.
+Las noticias son ficticias/locales para fines académicos; no hay conexión a una API de noticias ni datos en tiempo real. El formulario es demostrativo y no transmite correos a un servidor. Los favoritos y el historial se guardan localmente en el dispositivo mediante ApplicationSettings.
 
 ## Verificación
 GitHub Actions comprueba archivos esenciales, instala dependencias y ejecuta una comprobación TypeScript. Esto no equivale a una compilación Android ni a pruebas en dispositivo. Antes de entregar, ejecutar y probar la app en un emulador o teléfono Android.
