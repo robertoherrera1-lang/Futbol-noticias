@@ -1,0 +1,31 @@
+<StackLayout>
+  <StackLayout class="search-box">
+    <Label text="Noticias del mundo del fútbol" class="title"></Label>
+    <Label text="Actualidad, análisis y pasión por el juego" class="subtitle"></Label>
+  </StackLayout>
+  <GridLayout columns="*,auto" class="search-box">
+    <TextField col="0" hint="Buscar noticias..." [(ngModel)]="searchText" class="input" margin="0"></TextField>
+    <Label #refreshIcon col="1" text="⟳" fontSize="27" verticalAlignment="center" padding="8" (tap)="animateRefreshIcon(refreshIcon)"></Label>
+  </GridLayout>
+  <GridLayout columns="*,auto" margin="0 14 8 14">
+    <Label col="0" text="Últimas publicaciones" class="section-title" verticalAlignment="center"></Label>
+    <Button col="1" text="Suscribirme" class="primary-button" (tap)="openSubscribe()"></Button>
+  </GridLayout>
+  <PullToRefresh (refresh)="onRefresh($event)">
+    <ListView [items]="filteredArticles" separatorColor="#263751" height="*">
+      <ng-template let-item="item">
+        <FlexboxLayout flexDirection="column" class="article-card" (tap)="openDetail(item)" (doubleTap)="onDoubleTap(item)">
+          <Label [text]="item.category.toUpperCase()" class="article-category"></Label>
+          <Label [text]="item.title" textWrap="true" class="article-title"></Label>
+          <Label [text]="item.summary" textWrap="true" class="article-summary"></Label>
+          <GridLayout columns="*,auto" marginTop="8">
+            <Label col="0" [text]="item.source + ' · ' + item.date" class="meta"></Label>
+            <Button col="1" text="⋮" (tap)="chooseCategory(item); $event.stopPropagation()" class="primary-button" padding="4 12"></Button>
+          </GridLayout>
+          <Label *ngIf="item.favorite" text="★ GUARDADA EN FAVORITOS" class="article-category" marginTop="5"></Label>
+          <Label text="Doble toque para guardar · Toca para leer" class="meta"></Label>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</StackLayout>

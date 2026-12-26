@@ -1,0 +1,13 @@
+<StackLayout *ngIf="article" padding="18">
+  <Button text="‹ Volver a noticias" class="primary-button" horizontalAlignment="left" (tap)="goBack()"></Button>
+  <Label [text]="article.category.toUpperCase()" class="article-category" marginTop="22"></Label>
+  <Label [text]="article.title" class="title" textWrap="true" marginTop="8"></Label>
+  <Label [text]="article.source + ' · ' + article.date" class="meta" marginTop="10"></Label>
+  <Label [text]="article.summary" class="article-summary" textWrap="true" marginTop="22"></Label>
+  <Label [text]="article.body" class="detail-body" textWrap="true"></Label>
+  <Label text="Contenido demostrativo con fines académicos. No es un servicio de noticias en tiempo real." class="meta" textWrap="true" marginTop="18"></Label>
+</StackLayout>
+<StackLayout *ngIf="!article" padding="20">
+  <Label text="No se encontró la noticia." class="title"></Label>
+  <Button text="Volver" class="primary-button" (tap)="goBack()"></Button>
+</StackLayout>

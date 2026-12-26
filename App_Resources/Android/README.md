@@ -1,0 +1,1 @@
+Recursos gráficos XML de demostración para la pantalla de inicio personalizada de Fútbol Noticias. La integración final del splash debe verificarse al compilar en Android.

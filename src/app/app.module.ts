@@ -1,0 +1,19 @@
+import { NgModule, NO_ERRORS_SCHEMA, registerElement } from '@angular/core';
+import { NativeScriptModule } from '@nativescript/angular';
+import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { NewsComponent } from './pages/news/news.component';
+import { NewsDetailComponent } from './pages/news-detail/news-detail.component';
+import { SubscribeComponent } from './pages/subscribe/subscribe.component';
+import { ValidEmailDirective } from './directives/valid-email.directive';
+
+registerElement('PullToRefresh', () => require('@nativescript-community/ui-pulltorefresh').PullToRefresh);
+
+@NgModule({
+  imports: [NativeScriptModule, FormsModule, AppRoutingModule],
+  declarations: [AppComponent, NewsComponent, NewsDetailComponent, SubscribeComponent, ValidEmailDirective],
+  bootstrap: [AppComponent],
+  schemas: [NO_ERRORS_SCHEMA]
+})
+export class AppModule {}
