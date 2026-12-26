@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
       - name: Check required project files
         run: |
           test -f package.json
@@ -20,4 +24,5 @@ jobs:
           test -f src/app/pages/favorites/favorites.component.ts
           test -f src/app/directives/valid-email.directive.ts
           test -f App_Resources/Android/src/main/res/drawable/splash_screen.xml
-          echo "Required source files are present."
+      - name: Install dependencies
+        run: npm install --ignore-scripts
