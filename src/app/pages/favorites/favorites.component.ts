@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterExtensions } from '@nativescript/angular';
-import { Toast } from 'nativescript-toast';
+import * as Toast from 'nativescript-toast';
 import { NewsService } from '../../services/news.service';
 import { Article } from '../../models/article.model';
 @Component({ selector: 'app-favorites', templateUrl: './favorites.component.html' })
