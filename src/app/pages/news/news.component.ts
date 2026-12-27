@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterExtensions } from '@nativescript/angular';
 import { action } from '@nativescript/core';
-import * as Toast from 'nativescript-toast';
 import { NewsService } from '../../services/news.service';
+import { ToastService } from '../../services/toast.service';
 import { Article } from '../../models/article.model';
 
 @Component({
@@ -13,7 +13,11 @@ export class NewsComponent implements OnInit {
   categoryFilter = 'Todas';
   readonly categories = ['Todas', 'Liga', 'Análisis', 'Táctica', 'Tecnología', 'Entrenamiento'];
 
-  constructor(private news: NewsService, private routerExtensions: RouterExtensions) {}
+  constructor(
+    private news: NewsService,
+    private routerExtensions: RouterExtensions,
+    private toast: ToastService
+  ) {}
 
   ngOnInit(): void {
     this.articles = [...this.news.getAll()];
@@ -41,7 +45,7 @@ export class NewsComponent implements OnInit {
     this.news.addDemoArticle();
     this.articles = [...this.news.getAll()];
     args.object.refreshing = false;
-    Toast.makeText('Noticias actualizadas').show();
+    this.toast.show('Noticias actualizadas');
   }
 
   async chooseCategory(article: Article): Promise<void> {
@@ -54,21 +58,21 @@ export class NewsComponent implements OnInit {
     if (selected && selected !== 'Cancelar') {
       article.category = selected;
       this.articles = [...this.news.getAll()];
-      Toast.makeText('Categoría modificada').show();
+      this.toast.show('Categoría modificada');
     }
   }
 
   onDoubleTap(article: Article): void {
     this.news.toggleFavorite(article);
     this.articles = [...this.news.getAll()];
-    Toast.makeText(article.favorite ? 'Añadida a favoritos' : 'Quitada de favoritos').show();
+    this.toast.show(article.favorite ? 'Añadida a favoritos' : 'Quitada de favoritos');
   }
 
   animateRefreshIcon(view: any): void {
     view.animate({ rotate: 360, duration: 450 }).then(() => view.rotate = 0);
     this.news.addDemoArticle();
     this.articles = [...this.news.getAll()];
-    Toast.makeText('Se agregó una noticia de muestra').show();
+    this.toast.show('Se agregó una noticia de muestra');
   }
 
   openSubscribe(): void { this.routerExtensions.navigate(['/subscribe']); }
