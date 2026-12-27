@@ -65,7 +65,7 @@ jobs:
         run: ns platform add android
 
       - name: Build Android APK
-        run: ns build android --no-daemon
+        run: ns build android
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
