@@ -11,6 +11,7 @@ interface CategoryStat {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-statistics',
   templateUrl: './statistics.component.html'
 })
