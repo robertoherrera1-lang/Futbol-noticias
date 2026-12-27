@@ -2,7 +2,7 @@ name: Android build
 
 on:
   push:
-    branches: [mejoras/compilacion-android-ci]
+    branches: [main, mejoras/compilacion-android-ci]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -66,6 +66,16 @@ jobs:
 
       - name: Build Android APK
         run: ns build android
+
+      - name: Verify application bundle contains the Angular bootstrap
+        run: |
+          APK=$(find platforms/android/app/build/outputs/apk -name '*.apk' -print -quit)
+          test -n "$APK"
+          unzip -p "$APK" assets/app/bundle.mjs > /tmp/futbol-bundle.mjs
+          grep -q 'platformNativeScript' /tmp/futbol-bundle.mjs
+          grep -q 'AppModule' /tmp/futbol-bundle.mjs
+          grep -q 'NewsComponent' /tmp/futbol-bundle.mjs
+          echo "Angular bootstrap and app screens found in APK bundle."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
