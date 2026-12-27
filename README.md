@@ -10,7 +10,7 @@ Aplicación móvil académica de noticias de fútbol construida con NativeScript
 - Pull-to-refresh que agrega noticias locales de demostración.
 - Diálogo de acciones para cambiar la categoría de una noticia.
 - Notificaciones Toast.
-- Formulario con two-way binding y directiva personalizada de validación de correo.
+- Formulario con two-way binding y validación personalizada de correo.
 - Favoritos mediante doble toque y pantalla independiente.
 - Persistencia local de favoritos mediante ApplicationSettings.
 - Historial de lectura de las últimas 20 noticias, con opción para volver a abrirlas y limpiar el historial.
@@ -28,10 +28,18 @@ Aplicación móvil académica de noticias de fútbol construida con NativeScript
 - `src/app/pages/subscribe/`: formulario.
 - `src/app/services/news.service.ts`: datos locales y favoritos persistentes.
 - `src/app/services/reading-history.service.ts`: almacenamiento del historial.
-- `src/app/directives/valid-email.directive.ts`: validador.
-- `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml`: splash Android.
+- `App_Resources/Android/`: recursos visuales de Android.
 
-## Requisitos y ejecución
+## APK Android
+La compilación Android se genera mediante GitHub Actions. Para descargar el instalador:
+1. Abre [la ejecución de compilación Android](https://github.com/robertoherrera1-lang/Futbol-noticias/actions/runs/52034204424).
+2. Busca la sección **Artifacts**.
+3. Descarga **futbol-noticias-android** y extrae el ZIP.
+4. Instala el archivo `debug/app-debug.apk` en un dispositivo Android.
+
+El APK generado es una compilación **Debug**, destinada a instalación y demostración. No es una versión Release firmada para publicarse en Google Play. Los artifacts de Actions son temporales y pueden caducar según la retención configurada en GitHub.
+
+## Requisitos y ejecución local
 Node.js 22, NativeScript CLI compatible, JDK y Android SDK/Build Tools configurados.
 
 ```bash
@@ -44,4 +52,4 @@ ns run android
 Las noticias son ficticias/locales para fines académicos; no hay conexión a una API de noticias ni datos en tiempo real. El formulario es demostrativo y no transmite correos a un servidor. Favoritos e historial se guardan localmente en el dispositivo mediante ApplicationSettings. Las estadísticas se calculan a partir de esos datos locales.
 
 ## Verificación
-GitHub Actions comprueba archivos esenciales, instala dependencias y ejecuta una comprobación TypeScript. Esto no equivale a una compilación Android ni a pruebas en dispositivo. Antes de entregar, ejecutar y probar la app en un emulador o teléfono Android.
+GitHub Actions ejecuta la validación del proyecto y la compilación Android. La compilación Android de demostración produjo el artifact descargable indicado arriba. Aún se recomienda instalarlo y probar sus pantallas y funciones en un teléfono o emulador Android antes de considerarlo verificado en dispositivo real.
