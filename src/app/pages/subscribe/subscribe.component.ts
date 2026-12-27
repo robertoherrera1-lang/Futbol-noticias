@@ -5,6 +5,9 @@ import * as Toast from 'nativescript-toast';
   standalone: false, selector: 'app-subscribe', templateUrl: './subscribe.component.html' })
 export class SubscribeComponent {
   email = '';
+  get emailIsValid(): boolean {
+    return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(this.email.trim());
+  }
   constructor(private location: Location) {}
   submit(): void {
     if (!this.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.email)) {
