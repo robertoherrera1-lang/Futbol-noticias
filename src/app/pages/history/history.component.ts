@@ -6,6 +6,7 @@ import { NewsService } from '../../services/news.service';
 import { ReadingHistoryService } from '../../services/reading-history.service';
 
 @Component({
+  standalone: false,
   selector: 'app-history',
   templateUrl: './history.component.html'
 })
