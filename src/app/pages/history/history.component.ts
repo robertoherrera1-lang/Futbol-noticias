@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterExtensions } from '@nativescript/angular';
-import * as Toast from 'nativescript-toast';
 import { Article } from '../../models/article.model';
 import { NewsService } from '../../services/news.service';
 import { ReadingHistoryService } from '../../services/reading-history.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   standalone: false,
@@ -16,7 +16,8 @@ export class HistoryComponent implements OnInit {
   constructor(
     private history: ReadingHistoryService,
     private news: NewsService,
-    private routerExtensions: RouterExtensions
+    private routerExtensions: RouterExtensions,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -36,7 +37,7 @@ export class HistoryComponent implements OnInit {
   clearHistory(): void {
     this.history.clear();
     this.refresh();
-    Toast.makeText('Historial de lectura eliminado').show();
+    this.toast.show('Historial de lectura eliminado');
   }
 
   goBack(): void {
