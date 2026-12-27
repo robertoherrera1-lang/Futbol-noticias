@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { Location } from '@angular/common';
 import * as Toast from 'nativescript-toast';
-@Component({ selector: 'app-subscribe', templateUrl: './subscribe.component.html' })
+@Component({
+  standalone: false, selector: 'app-subscribe', templateUrl: './subscribe.component.html' })
 export class SubscribeComponent {
   email = '';
   constructor(private location: Location) {}
