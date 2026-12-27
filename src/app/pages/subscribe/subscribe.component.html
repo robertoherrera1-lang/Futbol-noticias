@@ -4,8 +4,8 @@
   <Label text="Recibe novedades" class="title" marginTop="24"></Label>
   <Label text="Formulario de suscripción de demostración" class="subtitle" marginTop="8"></Label>
   <Label text="Correo electrónico" class="section-title"></Label>
-  <TextField hint="nombre@correo.com" keyboardType="email" [(ngModel)]="email" class="input"></TextField>
-  <Label *ngIf="email.length > 0 && !emailIsValid" text="Ingresa un correo electrónico válido." color="#ff8c8c" margin="0 14"></Label>
+  <TextField hint="nombre@correo.com" keyboardType="email" [(ngModel)]="email" appValidEmail #emailControl="ngModel" class="input"></TextField>
+  <Label *ngIf="email.length > 0 && emailControl.invalid" text="Ingresa un correo electrónico válido." color="#ff8c8c" margin="0 14"></Label>
   <Button text="Suscribirme" class="primary-button" (tap)="submit()" [isEnabled]="emailIsValid"></Button>
-  <Label text="La información no se envía a un servidor; esta pantalla demuestra el enlace bidireccional y la validación personalizada." class="meta" textWrap="true" marginTop="18"></Label>
+  <Label text="La información no se envía a un servidor; esta pantalla demuestra el enlace bidireccional y la validación personalizada mediante una directiva Angular." class="meta" textWrap="true" marginTop="18"></Label>
 </StackLayout>
