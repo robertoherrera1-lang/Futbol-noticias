@@ -7,7 +7,7 @@
     "emitDecoratorMetadata": true,
     "skipLibCheck": true,
     "strict": false,
-    "noEmit": true,
+    "noEmit": false,
     "useDefineForClassFields": false
   },
   "include": [
