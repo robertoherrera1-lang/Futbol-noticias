@@ -23,6 +23,7 @@
     "@angular/router": "^20.0.0"
   },
   "devDependencies": {
+    "@ngtools/webpack": "^20.0.0",
     "@nativescript/webpack": "^5.0.39",
     "typescript": "~5.8.3"
   }

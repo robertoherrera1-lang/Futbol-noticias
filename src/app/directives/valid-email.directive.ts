@@ -1,6 +1,7 @@
 import { Directive, forwardRef } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
 @Directive({
+  standalone: false,
   selector: '[appValidEmail]',
   providers: [{ provide: NG_VALIDATORS, useExisting: forwardRef(() => ValidEmailDirective), multi: true }]
 })

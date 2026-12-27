@@ -11,7 +11,6 @@ import { SubscribeComponent } from './pages/subscribe/subscribe.component';
 import { FavoritesComponent } from './pages/favorites/favorites.component';
 import { HistoryComponent } from './pages/history/history.component';
 import { StatisticsComponent } from './pages/statistics/statistics.component';
-import { ValidEmailDirective } from './directives/valid-email.directive';
 
 registerElement('PullToRefresh', () => PullToRefresh);
 
@@ -24,8 +23,7 @@ registerElement('PullToRefresh', () => PullToRefresh);
     SubscribeComponent,
     FavoritesComponent,
     HistoryComponent,
-    StatisticsComponent,
-    ValidEmailDirective
+    StatisticsComponent
   ],
   bootstrap: [AppComponent],
   schemas: [NO_ERRORS_SCHEMA]

@@ -5,7 +5,8 @@ import * as Toast from 'nativescript-toast';
 import { NewsService } from '../../services/news.service';
 import { Article } from '../../models/article.model';
 
-@Component({ selector: 'app-news', templateUrl: './news.component.html' })
+@Component({
+  standalone: false, selector: 'app-news', templateUrl: './news.component.html' })
 export class NewsComponent implements OnInit {
   articles: Article[] = [];
   searchText = '';

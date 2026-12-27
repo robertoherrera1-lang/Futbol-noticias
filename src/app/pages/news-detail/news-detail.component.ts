@@ -5,7 +5,8 @@ import { NewsService } from '../../services/news.service';
 import { ReadingHistoryService } from '../../services/reading-history.service';
 import { Article } from '../../models/article.model';
 
-@Component({ selector: 'app-news-detail', templateUrl: './news-detail.component.html' })
+@Component({
+  standalone: false, selector: 'app-news-detail', templateUrl: './news-detail.component.html' })
 export class NewsDetailComponent implements OnInit {
   article: Article | undefined;
 
